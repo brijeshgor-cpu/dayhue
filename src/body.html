@@ -1,13 +1,10 @@
 <div id="lock" role="dialog" aria-modal="true" aria-labelledby="lt" hidden><form id="lf"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#17161c"/><g fill="none" stroke-width="76" stroke-linecap="round"><path d="M256 108V78" stroke="#ff7352" transform="rotate(0.00 256 256)"/><path d="M256 108V78" stroke="#ff9f2e" transform="rotate(51.43 256 256)"/><path d="M256 108V78" stroke="#2fd693" transform="rotate(102.86 256 256)"/><path d="M256 108V78" stroke="#35d0d6" transform="rotate(154.29 256 256)"/><path d="M256 108V78" stroke="#6f9bff" transform="rotate(205.71 256 256)"/><path d="M256 108V78" stroke="#b08bff" transform="rotate(257.14 256 256)"/><path d="M256 108V78" stroke="#ff86b8" transform="rotate(308.57 256 256)"/></g><circle cx="256" cy="256" r="100" fill="#ffd42e"/></svg><div><h1 id="lt">Welcome back</h1><p id="lp" style="margin-top:6px"></p></div>
 <input name="username" value="dayhue" autocomplete="username" hidden><label>Passcode<input id="pc" type="password" autocomplete="current-password" maxlength="200"></label><label id="l2" hidden>Type it again<input id="pc2" type="password" autocomplete="new-password" maxlength="200"></label><p id="le" role="alert"></p><button class="save" id="lb">Continue</button></form></div>
 <main><p id="stat" role="status">Loading your log…</p>
-<div id="v-today"><div class="band"><div class="row sp"><div><p class="brand"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#17161c"/><g fill="none" stroke-width="76" stroke-linecap="round"><path d="M256 108V78" stroke="#ff7352" transform="rotate(0.00 256 256)"/><path d="M256 108V78" stroke="#ff9f2e" transform="rotate(51.43 256 256)"/><path d="M256 108V78" stroke="#2fd693" transform="rotate(102.86 256 256)"/><path d="M256 108V78" stroke="#35d0d6" transform="rotate(154.29 256 256)"/><path d="M256 108V78" stroke="#6f9bff" transform="rotate(205.71 256 256)"/><path d="M256 108V78" stroke="#b08bff" transform="rotate(257.14 256 256)"/><path d="M256 108V78" stroke="#ff86b8" transform="rotate(308.57 256 256)"/></g><circle cx="256" cy="256" r="100" fill="#ffd42e"/></svg>Dayhue</p><h1>Today</h1><p id="date"></p></div><a class="gear" href="#options" aria-label="Options"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></a></div>
+<div id="v-today"><div class="band"><div class="row sp top"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#17161c"/><g fill="none" stroke-width="76" stroke-linecap="round"><path d="M256 108V78" stroke="#ff7352" transform="rotate(0.00 256 256)"/><path d="M256 108V78" stroke="#ff9f2e" transform="rotate(51.43 256 256)"/><path d="M256 108V78" stroke="#2fd693" transform="rotate(102.86 256 256)"/><path d="M256 108V78" stroke="#35d0d6" transform="rotate(154.29 256 256)"/><path d="M256 108V78" stroke="#6f9bff" transform="rotate(205.71 256 256)"/><path d="M256 108V78" stroke="#b08bff" transform="rotate(257.14 256 256)"/><path d="M256 108V78" stroke="#ff86b8" transform="rotate(308.57 256 256)"/></g><circle cx="256" cy="256" r="100" fill="#ffd42e"/></svg><div><h1>Today</h1><p id="date"></p></div><a class="gear" href="#options" aria-label="Options"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></a></div>
 <div class="hero"><div class="ring" id="ring"></div><p id="wk"></p></div><div class="week" id="week"></div><div id="ill"></div></div>
-<div class="in"><button type="button" id="quote" hidden></button><div class="types" id="types"></div><div class="row more" id="mored"></div>
-<section id="again"></section>
-<section id="tws"><h2>This week</h2><div class="stats" id="tw"></div></section>
-<section id="tgs"><h2>Targets</h2><div id="tg"></div></section>
-<section id="ins"><h2>Worth noting</h2><div id="in"></div></section></div></div>
+<div class="in"><button type="button" id="quote" hidden></button><div class="types" id="types"></div><div class="row slide" id="mored"></div>
+<section id="again"></section></div></div>
 <div id="v-progress" hidden><div class="band" id="pb"><h1>Progress</h1>
 <div class="seg" id="per"></div><div class="row slide" id="flt" style="margin-top:10px"></div>
 <div class="row sp" style="margin-top:6px"><b id="pname"></b><div><button id="prev" aria-label="Previous period">←</button><button id="next" aria-label="Next period">→</button></div></div>
@@ -15,6 +12,9 @@
 <div class="row sp" style="font-size:14px;font-weight:600;min-height:44px"><p id="read" aria-live="polite"></p><button id="dig" hidden style="text-decoration:underline"></button></div>
 <div class="bars" id="bars"></div><div class="ax" id="ax" aria-hidden="true"></div></div>
 <div class="in"><div id="best" style="margin-top:20px"></div>
+<section id="tws"><h2>This week</h2><div class="stats" id="tw"></div></section>
+<section id="tgs"><h2>Targets</h2><div id="tg"></div></section>
+<section id="ins"><h2>Worth noting</h2><div id="in"></div></section>
 <section><h2 id="yh"></h2><div class="year" id="year"></div><div class="row key" id="key"></div></section>
 <section id="mss"><h2>Milestones</h2><div id="ms"></div></section></div></div>
 <div id="v-history" hidden><div class="band" style="--b:#7fd6ff"><h1>History</h1>

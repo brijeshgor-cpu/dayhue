@@ -30,7 +30,6 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .types button{background:var(--c);color:#17161c;min-height:104px;padding:12px;border-radius:20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
 .types button:active,.chip:active{transform:scale(.97)}.types svg{width:30px;height:30px}.types small{display:block;font-size:13px;font-weight:600}
-.more{margin-top:10px}
 .chip{background:var(--soft);font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:7px}.chip svg{width:19px;height:19px}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}.chip.hue{background:var(--c);color:#17161c}
 #veil{position:fixed;inset:0;background:rgb(0 0 0/.5);z-index:4}
 #f{position:fixed;z-index:5;inset:auto 0 0;margin:auto;max-width:560px;max-height:92%;overflow:auto;background:var(--c);border-radius:28px 28px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:14px}
@@ -76,3 +75,16 @@ nav a[aria-current]{color:var(--ink);font-weight:800}nav a[aria-current] svg{bac
 #lock{position:fixed;inset:0;z-index:9;background:var(--sun);color:#17161c;color-scheme:light;display:grid;place-items:center;overflow:auto;padding:24px;--ink:#17161c;--bg:#fff;--soft:rgb(255 255 255/.6);--dim:#38353f}#lf{width:100%;max-width:340px;display:grid;gap:14px}#lf svg{width:84px;height:84px;border-radius:20px}#le{min-height:24px;font-weight:600}
 #v-today>.band,#v-progress>.band,#v-history>.band,#v-options>.band{padding-top:calc(22px + env(safe-area-inset-top,0px))}
 #quote{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;text-align:left;margin-top:16px;padding:12px 16px;border-radius:20px;background:color-mix(in oklab,var(--sun) 30%,var(--bg));font-size:17px;font-weight:700;line-height:1.3}#quote small{display:block;font-size:14px;font-weight:500;color:var(--dim);margin-top:2px}#quote svg{width:20px;height:20px;color:var(--dim)}
+/* Today fits one phone screen: the activity buttons take whatever height is left */
+main:has(>#v-today:not([hidden])){padding-bottom:calc(69px + env(safe-area-inset-bottom,0px))}
+#v-today{display:flex;flex-direction:column;min-height:calc(100dvh - 69px - env(safe-area-inset-bottom,0px))}#v-today>.in{flex:1;display:flex;flex-direction:column;padding-bottom:10px}
+#v-today>.band{padding-block:calc(12px + env(safe-area-inset-top,0px)) 14px}
+.top{flex-wrap:nowrap;gap:12px}.top>svg{width:44px;height:44px;border-radius:13px}.top>div{flex:1}.top h1{font-size:28px}#date{font-size:15px;line-height:1.25}
+#v-today .hero{grid-template-columns:78px 1fr;gap:14px;margin-top:10px}#v-today .ring{width:78px;height:78px;}#v-today .ring b{font-size:23px}#v-today .ring div{font-size:13px}#v-today .hero p{font-size:16px}
+#v-today .week{margin-top:10px}#v-today .week i{width:32px;height:32px;margin-bottom:3px}#v-today #ill .row{margin-top:10px;padding-block:2px;padding-right:2px}
+#quote{margin-top:12px;padding:8px 14px;font-size:16px;border-radius:16px}
+#v-today .types{margin-top:10px;flex:1;grid-auto-rows:minmax(76px,1fr);max-height:420px}#v-today .types button{min-height:0;padding:10px 12px;border-radius:18px}#v-today .types svg{width:26px;height:26px}
+.types button{position:relative}.types i{position:absolute;top:20px;left:48px;right:12px;height:6px;border-radius:3px;background:rgb(255 255 255/.5);overflow:hidden}.types u{display:block;height:100%;background:#17161c;border-radius:3px}
+#mored{margin-top:6px}#again{margin-top:2px;display:flex;align-items:center;gap:10px}#again h2{font-size:15px;margin:0}#again .row{flex:1;margin-left:0;padding-left:0}
+#v-today .dense{grid-auto-rows:minmax(66px,1fr);gap:8px}#v-today .dense button{padding:7px 11px}#v-today .dense svg{width:20px;height:20px}#v-today .dense i{top:14px;left:40px}
+@media(max-height:690px){#v-today .types i{top:14px;left:38px}#v-today>.band{padding-block:calc(8px + env(safe-area-inset-top,0px)) 10px}#v-today .hero{grid-template-columns:64px 1fr;margin-top:6px}#v-today .ring{width:64px;height:64px}#v-today .ring b{font-size:19px}#v-today .ring div{font-size:12px}#v-today .hero p{font-size:15px}#v-today .week{margin-top:6px}#v-today .week i{width:26px;height:26px}#v-today .types{grid-auto-rows:minmax(64px,1fr);gap:8px}#v-today .types button{padding:7px 10px}#v-today .types svg{width:20px;height:20px}#quote,#v-today .types{margin-top:8px}#mored{margin-top:2px}#again{margin-top:-2px}#v-today>.in{padding-bottom:4px}}

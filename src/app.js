@@ -70,7 +70,7 @@ const totals=L=>{const m={};for(const e of L){const x=m[e.t]??={v:0,n:0};x.v+=va
 const tl=(t,x)=>x.v?nf(x.v)+' '+un(t,x.v):pl(x.n,'session');
 function draw(){I=idx();
  for(const v of['today','progress','history','options'])$('v-'+v).hidden=v!==tab;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(tab==='today')home();else if(tab==='progress'){prog();year();const m=miles();$('mss').hidden=!m.length;$('ms').innerHTML=m.slice(0,8).map(x=>ln(x[2],esc(x[1]),`<span class="dim">${fd(D(x[0]),DM)}</span>`)).join('')}else if(tab==='history'){cal();hist()}else options()}
+ if(tab==='today')home();else if(tab==='progress'){prog();extras();year();const m=miles();$('mss').hidden=!m.length;$('ms').innerHTML=m.slice(0,8).map(x=>ln(x[2],esc(x[1]),`<span class="dim">${fd(D(x[0]),DM)}</span>`)).join('')}else if(tab==='history'){cal();hist()}else options()}
 
 function home(){const n=new Date(),t=today();$('date').textContent=fd(n,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const on=E.filter(e=>e.t==='sick'&&e.end===''),y=ill(key(add(n,-1))),can=ready&&y&&!y.rec&&y.end!==''&&endOf(y)<t&&!ill(t);
@@ -80,12 +80,17 @@ function home(){const n=new Date(),t=today();$('date').textContent=fd(n,{weekday
  const Q=QUOTES[ill(t)?'ill':'active'],qn=Q[(Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)+qi)%Q.length];$('quote').hidden=!ready||!C.quotes;$('quote').innerHTML=`<span>${esc(qn[0])}${qn[1]?`<small>${esc(qn[1])}</small>`:''}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg>`;$('quote').setAttribute('aria-label',qn[0]+(qn[1]?' '+qn[1]:'')+' Tap for another quote');
  const cf=2*Math.PI*43;$('ring').innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" stroke="#fff" opacity=".6"/>${a?`<circle cx="50" cy="50" r="43" stroke-dasharray="${Math.min(1,a/C.goal)*cf} ${cf}"/>`:''}</svg><div><b>${a}/${C.goal}</b>days</div>`;
  const F=favs(),O=live().filter(k=>!F.includes(k)),B=[...F.map(k=>[k,T[k].n]),['sick','Health']];
- const sub=k=>{if(k==='sick'){const h=ill(t)||rest(t);return h?esc(h.kind||'Ill'):'Ill or resting'}const L=(I[t]||[]).filter(e=>e.t===k),v=amt(t,k);return L.length?(v?nf(v)+(k==='squats'||k==='pushups'?'':' '+esc(un(k,v))):'Done')+' today':'Tap to log'};
- $('types').innerHTML=B.map(x=>`<button type="button" data-t="${esc(x[0])}" style="--c:${hue(x[0])}">${svg(x[0])}<span>${esc(x[1])}<small>${sub(x[0])}</small></span></button>`).join('');
- $('mored').innerHTML=(wide?O.map(k=>`<button type="button" class="chip hue" style="--c:${hue(k)}" data-t="${esc(k)}">${svg(k)}${esc(T[k].n)}</button>`).join(''):'')+`<button type="button" class="chip" id="wide" aria-expanded="${wide}">${wide?'Fewer':'More activities'}</button><button type="button" class="chip" id="newa">+ Add your own</button>`;
+ const sub=k=>{if(k==='sick'){const h=ill(t)||rest(t);return h?esc(h.kind||'Ill'):'Ill or resting'}const L=(I[t]||[]).filter(e=>e.t===k),v=amt(t,k);return L.length?(v?nf(v)+(k==='squats'||k==='pushups'?'':' '+esc(un(k,v))):'Done')+' today':W[k]?'Week: '+tl(k,W[k]):'Tap to log'},
+  W=Object.fromEntries(totals(within(m,n))),goal=k=>{const g=Object.values(C.targets||{}).find(g=>g&&g.t===k);if(!g)return'';const[x,z]=span(g.per,0),L=within(x,z,k),v=g.by==='ses'?L.length:L.reduce((s,e)=>s+val(e),0);return`<i role="img" aria-label="Target ${Math.min(100,Math.round(v/g.v*100))}% done"><u style="width:${Math.min(100,v/g.v*100)}%"></u></i>`};
+ $('types').innerHTML=B.map(x=>`<button type="button" data-t="${esc(x[0])}" style="--c:${hue(x[0])}">${svg(x[0])}<span>${esc(x[1])}<small>${sub(x[0])}</small></span>${goal(x[0])}</button>`).join('');
+ const more=`<button type="button" class="chip" id="wide" aria-expanded="${wide}">${wide?'Fewer':'More activities'}</button><button type="button" class="chip" id="newa">+ Add your own</button>`;
+ $('mored').innerHTML=more+(wide?O.map(k=>`<button type="button" class="chip hue" style="--c:${hue(k)}" data-t="${esc(k)}">${svg(k)}${esc(T[k].n)}</button>`).join(''):'');
+ $('types').classList.toggle('dense',B.length>6);
  document.querySelectorAll('#types button,#mored [data-t]').forEach(b=>b.disabled=!ready);
  const seen=new Set(),R=[];for(const e of E){if(e.t==='sick'||T[e.t].off)continue;const l=desc(e);if(!seen.has(l)){seen.add(l);R.push([e.id,l])}if(R.length>2)break}
- $('again').hidden=!R.length||!ready;$('again').innerHTML='<h2>Log again in one tap</h2><div class="row">'+R.map(x=>{const e=E.find(z=>z.id===x[0]);return`<button type="button" class="chip hue" style="--c:${hue(e.t)}" data-ag="${esc(x[0])}">${svg(e.t)}${esc(x[1])}</button>`}).join('')+'</div>';
+ $('again').hidden=!R.length||!ready;$('again').innerHTML='<h2>Again</h2><div class="row slide">'+R.map(x=>{const e=E.find(z=>z.id===x[0]);return`<button type="button" class="chip hue" style="--c:${hue(e.t)}" data-ag="${esc(x[0])}">${svg(e.t)}${esc(x[1])}</button>`}).join('')+'</div>';}
+
+function extras(){const n=new Date(),m=mon(n);
  const tw=totals(within(m,n));$('tws').hidden=!tw.length;$('tw').innerHTML=tw.map(([k,x])=>`<button type="button" class="st" style="--c:${hue(k)}" data-go="${esc(k)}"><b>${nf(x.v||x.n)}</b>${esc(k==='squats'||k==='pushups'?un(k,x.v):(x.v?un(k,x.v)+' ':'')+low(T[k].n))}</button>`).join('');
  const G=Object.entries(C.targets||{}).filter(x=>x[1]&&T[x[1].t]);$('tgs').hidden=!G.length;$('tg').innerHTML=G.map(([,g])=>{const[x,z]=span(g.per,0),L=within(x,z,g.t),v=g.by==='ses'?L.length:L.reduce((s,e)=>s+val(e),0),p={day:'today',week:'this week',month:'this month',year:'this year',life:'in total'}[g.per];return`<div class="tg" style="--c:${hue(g.t)}">${ic(g.t)}<div><span>${esc(T[g.t].n)}: <b>${nf(v)}</b> of ${nf(g.v)} ${esc(g.by==='ses'?'sessions':T[g.t].u)} ${p}${v>=g.v?', reached':''}</span><div><i style="width:${Math.min(100,v/g.v*100)}%"></i></div></div></div>`}).join('');
  const N=insights(miles());$('ins').hidden=!N.length;$('in').innerHTML=N.map(x=>ln(x[1],esc(x[0]))).join('')}
@@ -213,7 +218,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-d]'
  case'prev':off--;draw();break;case'next':off++;draw();break;
  case'cp':co--;day=null;draw();break;case'cx':co++;day=null;draw();break;
  case'gm':setC({goal:C.goal-1});break;case'gp':setC({goal:C.goal+1});break;
- case'gadd':{const v=num($('gv').value);if(!v)return toast('Enter an amount above zero.');setC({targets:{[nid()]:{t:$('gt').value,v,by:$('gb').value,per:$('gq').value}}});opt={};options(1);toast('Target added. See it on Today.');break}
+ case'gadd':{const v=num($('gv').value);if(!v)return toast('Enter an amount above zero.');setC({targets:{[nid()]:{t:$('gt').value,v,by:$('gb').value,per:$('gq').value}}});opt={};options(1);toast('Target added. See it on Progress.');break}
  case'aadd':{const n=$('an').value.trim(),u=$('au').value.trim();if(!n||!u)return toast('Enter a name and what you count it in.');if(live().some(k=>low(T[k].n)===low(n)))return toast('You already have that activity.');const id='c'+nid();setC({acts:{[id]:{n,u}},fav:[...favs(),id]});opt={};options(1);toast(`${n} added to Today.`);break}
   case'allh':day=null;draw();break;case'more':shown+=40;hist();break;
  case'bak':keepT(dl.save({filename:`dayhue-${today()}.json`,data:JSON.stringify({app:'dayhue',version:1,settings:C,entries:E},null,1)}));break;

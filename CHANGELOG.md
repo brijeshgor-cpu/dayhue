@@ -2,6 +2,13 @@
 
 Generated from `src/versions.json`; don't edit it directly.
 
+## 3.2 One-screen Today (2027-01-01)
+
+- Everything on Today fits one phone screen, with no scrolling
+- Activity buttons show this week's total, and a bar for any target
+- This week, Targets and Worth noting are now on Progress
+- More activities and Log again are rows you swipe sideways
+
 ## 3.1 Daily quotes (2027-01-01)
 
 - A new motivational quote on Today each day; tap it for another

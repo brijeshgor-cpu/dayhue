@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "python3 build.py",
-    "test": "python3 build.py && node tests/logging.test.cjs && node tests/flows.test.cjs && node tests/server.test.cjs",
+    "test": "python3 build.py && node tests/logging.test.cjs && node tests/flows.test.cjs && node tests/fit.test.cjs && node tests/server.test.cjs",
     "deploy": "python3 build.py && wrangler deploy"
   },
   "devDependencies": {
