@@ -1,0 +1,8 @@
+[
+  {"v": "2.2", "date": "2027-01-01", "name": "Version history", "changes": ["See what changed in each version, under Options"]},
+  {"v": "2.1", "date": "2027-01-01", "name": "Dayhue", "changes": ["New name and app icon", "Backups and exports are now named Dayhue; older backups still restore"]},
+  {"v": "2.0", "date": "2027-01-01", "name": "Colourful redesign", "changes": ["A colour and icon for every activity, across buttons, charts and calendars", "Goal ring and bold headers", "Logging slides up from the bottom of the screen", "Add to a past day straight from History"]},
+  {"v": "1.2", "date": "2027-01-01", "name": "Your own activities", "changes": ["Add your own button on Today", "Logging the same illness twice updates the existing entry"]},
+  {"v": "1.1", "date": "2027-01-01", "name": "Health, targets and history", "changes": ["Ongoing illness, injury and rest days, with a Recovered button", "More activities, plus ones you create", "Log again in one tap", "Targets, milestones and insights", "Calendar, search and filters in History", "Backup, restore and delete everything"]},
+  {"v": "1.0", "date": "2027-01-01", "name": "First version", "changes": ["Log squats, strength, running, gym and ill days", "Totals by week, month, year and all time", "Year calendar and weekly goal", "Spreadsheet export"]}
+]

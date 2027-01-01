@@ -23,6 +23,7 @@ No personal health data is kept in this repository. The tests use invented entri
 | `src/style.css` | Design and colours |
 | `src/body.html` | Page structure |
 | `src/app.js` | Everything the app does |
+| `src/versions.json` | Version history, shown in Options; also makes `CHANGELOG.md` |
 | `icons/` | App icon as SVG and PNG |
 | `index.html` | Generated from `src/`; don't edit it directly |
 
@@ -32,6 +33,8 @@ npm install
 npx playwright install chromium  # first time only
 npm test                         # screenshots go to tests/out/
 ```
+
+For each new version, add an entry at the top of `src/versions.json`, rebuild, and tag the commit (`v2.2`).
 
 Pushing here doesn't update the live app: the new `index.html` also has to be published to the artifact.
 

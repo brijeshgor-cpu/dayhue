@@ -1,0 +1,40 @@
+# Version history
+
+Generated from `src/versions.json`; don't edit it directly.
+
+## 2.2 Version history (2027-01-01)
+
+- See what changed in each version, under Options
+
+## 2.1 Dayhue (2027-01-01)
+
+- New name and app icon
+- Backups and exports are now named Dayhue; older backups still restore
+
+## 2.0 Colourful redesign (2027-01-01)
+
+- A colour and icon for every activity, across buttons, charts and calendars
+- Goal ring and bold headers
+- Logging slides up from the bottom of the screen
+- Add to a past day straight from History
+
+## 1.2 Your own activities (2027-01-01)
+
+- Add your own button on Today
+- Logging the same illness twice updates the existing entry
+
+## 1.1 Health, targets and history (2027-01-01)
+
+- Ongoing illness, injury and rest days, with a Recovered button
+- More activities, plus ones you create
+- Log again in one tap
+- Targets, milestones and insights
+- Calendar, search and filters in History
+- Backup, restore and delete everything
+
+## 1.0 First version (2027-01-01)
+
+- Log squats, strength, running, gym and ill days
+- Totals by week, month, year and all time
+- Year calendar and weekly goal
+- Spreadsheet export
