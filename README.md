@@ -34,7 +34,7 @@ npx playwright install chromium  # first time only
 npm test                         # screenshots go to tests/out/
 ```
 
-For each new version, add an entry at the top of `src/versions.json`, rebuild, and tag the commit (`v2.2`).
+For each new version, add an entry at the top of `src/versions.json`, rebuild, and put the version number in the commit message.
 
 Pushing here doesn't update the live app: the new `index.html` also has to be published to the artifact.
 
