@@ -1,4 +1,5 @@
 [
+  {"v": "3.0", "date": "2027-01-01", "name": "Its own home", "changes": ["Opens at its own address, with no Claude login", "Protected by your own passcode, entered once per device", "Works offline and syncs when you're back online", "Installs on your phone with the Dayhue icon"]},
   {"v": "2.2", "date": "2027-01-01", "name": "Version history", "changes": ["See what changed in each version, under Options"]},
   {"v": "2.1", "date": "2027-01-01", "name": "Dayhue", "changes": ["New name and app icon", "Backups and exports are now named Dayhue; older backups still restore"]},
   {"v": "2.0", "date": "2027-01-01", "name": "Colourful redesign", "changes": ["A colour and icon for every activity, across buttons, charts and calendars", "Goal ring and bold headers", "Logging slides up from the bottom of the screen", "Add to a past day straight from History"]},

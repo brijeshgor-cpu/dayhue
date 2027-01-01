@@ -1,3 +1,6 @@
 node_modules/
 tests/out/
 __pycache__/
+.wrangler/
+.dev.vars
+worker/site.js

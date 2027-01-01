@@ -1,0 +1,15 @@
+name = "dayhue"
+main = "worker/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "LOG"
+class_name = "Log"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Log"]
+
+# SETUP_CODE is a Worker secret, never kept here. See README, "Passcode".

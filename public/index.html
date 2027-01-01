@@ -1,11 +1,17 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8">
 <title>Dayhue</title>
-<meta name="claude:search" content="A minimal personal workout and health log with Today, Progress and History tabs. Record squats, strength sets, runs, gym sessions, other or custom activities, rest days and ongoing illness in a tap or two, then see totals by week, month, quarter, year and all time, a year heatmap, targets, milestones and a searchable calendar history. Bright, colourful page where each activity has its own colour and icon, on a sunny yellow header. Also: fitness tracker, exercise diary, habit tracker.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A colourful personal log for exercise and health.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffd42e">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dayhue">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22 role=%22img%22 aria-label=%22Dayhue%22%3E%3Crect width=%22512%22 height=%22512%22 fill=%22%2317161c%22/%3E%3Cg fill=%22none%22 stroke-width=%2276%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M256 108V78%22 stroke=%22%23ff7352%22 transform=%22rotate(0.00 256 256)%22/%3E%3Cpath d=%22M256 108V78%22 stroke=%22%23ff9f2e%22 transform=%22rotate(51.43 256 256)%22/%3E%3Cpath d=%22M256 108V78%22 stroke=%22%232fd693%22 transform=%22rotate(102.86 256 256)%22/%3E%3Cpath d=%22M256 108V78%22 stroke=%22%2335d0d6%22 transform=%22rotate(154.29 256 256)%22/%3E%3Cpath d=%22M256 108V78%22 stroke=%22%236f9bff%22 transform=%22rotate(205.71 256 256)%22/%3E%3Cpath d=%22M256 108V78%22 stroke=%22%23b08bff%22 transform=%22rotate(257.14 256 256)%22/%3E%3Cpath d=%22M256 108V78%22 stroke=%22%23ff86b8%22 transform=%22rotate(308.57 256 256)%22/%3E%3C/g%3E%3Ccircle cx=%22256%22 cy=%22256%22 r=%22100%22 fill=%22%23ffd42e%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
-<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#131316);--ink:light-dark(#17161c,#f6f5fa);--dim:light-dark(#5f5d69,#b0aebb);--line:light-dark(#e8e6ee,#303038);--soft:light-dark(#f3f2f7,#222229);--ill:light-dark(#0878a8,#6fd0f5);--c:#ff7352;--sun:#ffd42e}
+<style>@font-face{font-family:Figtree;src:url(/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131316);--ink:light-dark(#17161c,#f6f5fa);--dim:light-dark(#5f5d69,#b0aebb);--line:light-dark(#e8e6ee,#303038);--soft:light-dark(#f3f2f7,#222229);--ill:light-dark(#0878a8,#6fd0f5);--c:#ff7352;--sun:#ffd42e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Figtree",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
@@ -79,7 +85,11 @@ nav a[aria-current]{color:var(--ink);font-weight:800}nav a[aria-current] svg{bac
 .types button:last-child:nth-child(3n+2){grid-column:span 2}.types button:last-child:nth-child(3n+1){grid-column:1/-1}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;margin-bottom:8px}.brand svg{width:30px;height:30px;border-radius:8px}
 .ver{background:var(--soft);border-radius:16px;margin-top:8px}.ver summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;cursor:pointer;list-style:none;border-radius:16px}.ver summary::-webkit-details-marker{display:none}.ver summary b{background:var(--sun);color:#17161c;border-radius:9px;padding:2px 9px}.ver summary span:nth-child(2){flex:1;font-weight:600}.ver .dim{font-size:14px}.ver ul{margin:0;padding:0 16px 14px 34px}.ver li{margin-top:3px}
-</style></head><body><main><p id="stat" role="status">Loading your log…</p>
+#lock{position:fixed;inset:0;z-index:9;background:var(--sun);color:#17161c;color-scheme:light;display:grid;place-items:center;overflow:auto;padding:24px;--ink:#17161c;--bg:#fff;--soft:rgb(255 255 255/.6);--dim:#38353f}#lf{width:100%;max-width:340px;display:grid;gap:14px}#lf svg{width:84px;height:84px;border-radius:20px}#le{min-height:24px;font-weight:600}
+#v-today>.band,#v-progress>.band,#v-history>.band,#v-options>.band{padding-top:calc(22px + env(safe-area-inset-top,0px))}
+</style></head><body><div id="lock" role="dialog" aria-modal="true" aria-labelledby="lt" hidden><form id="lf"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#17161c"/><g fill="none" stroke-width="76" stroke-linecap="round"><path d="M256 108V78" stroke="#ff7352" transform="rotate(0.00 256 256)"/><path d="M256 108V78" stroke="#ff9f2e" transform="rotate(51.43 256 256)"/><path d="M256 108V78" stroke="#2fd693" transform="rotate(102.86 256 256)"/><path d="M256 108V78" stroke="#35d0d6" transform="rotate(154.29 256 256)"/><path d="M256 108V78" stroke="#6f9bff" transform="rotate(205.71 256 256)"/><path d="M256 108V78" stroke="#b08bff" transform="rotate(257.14 256 256)"/><path d="M256 108V78" stroke="#ff86b8" transform="rotate(308.57 256 256)"/></g><circle cx="256" cy="256" r="100" fill="#ffd42e"/></svg><div><h1 id="lt">Welcome back</h1><p id="lp" style="margin-top:6px"></p></div>
+<input name="username" value="dayhue" autocomplete="username" hidden><label>Passcode<input id="pc" type="password" autocomplete="current-password" maxlength="200"></label><label id="l2" hidden>Type it again<input id="pc2" type="password" autocomplete="new-password" maxlength="200"></label><p id="le" role="alert"></p><button class="save" id="lb">Continue</button></form></div>
+<main><p id="stat" role="status">Loading your log…</p>
 <div id="v-today"><div class="band"><div class="row sp"><div><p class="brand"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#17161c"/><g fill="none" stroke-width="76" stroke-linecap="round"><path d="M256 108V78" stroke="#ff7352" transform="rotate(0.00 256 256)"/><path d="M256 108V78" stroke="#ff9f2e" transform="rotate(51.43 256 256)"/><path d="M256 108V78" stroke="#2fd693" transform="rotate(102.86 256 256)"/><path d="M256 108V78" stroke="#35d0d6" transform="rotate(154.29 256 256)"/><path d="M256 108V78" stroke="#6f9bff" transform="rotate(205.71 256 256)"/><path d="M256 108V78" stroke="#b08bff" transform="rotate(257.14 256 256)"/><path d="M256 108V78" stroke="#ff86b8" transform="rotate(308.57 256 256)"/></g><circle cx="256" cy="256" r="100" fill="#ffd42e"/></svg>Dayhue</p><h1>Today</h1><p id="date"></p></div><a class="gear" href="#options" aria-label="Options"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></a></div>
 <div class="hero"><div class="ring" id="ring"></div><p id="wk"></p></div><div class="week" id="week"></div><div id="ill"></div></div>
 <div class="in"><div class="types" id="types"></div><div class="row more" id="mored"></div>
@@ -108,7 +118,49 @@ nav a[aria-current]{color:var(--ink);font-weight:800}nav a[aria-current] svg{bac
 <div id="veil" hidden></div><form id="f" role="dialog" aria-modal="true" aria-label="Log activity" hidden></form>
 <div id="toast" role="status" hidden></div>
 <script>{
-const VERSIONS=[{"v": "2.2", "date": "2027-01-01", "name": "Version history", "changes": ["See what changed in each version, under Options"]}, {"v": "2.1", "date": "2027-01-01", "name": "Dayhue", "changes": ["New name and app icon", "Backups and exports are now named Dayhue; older backups still restore"]}, {"v": "2.0", "date": "2027-01-01", "name": "Colourful redesign", "changes": ["A colour and icon for every activity, across buttons, charts and calendars", "Goal ring and bold headers", "Logging slides up from the bottom of the screen", "Add to a past day straight from History"]}, {"v": "1.2", "date": "2027-01-01", "name": "Your own activities", "changes": ["Add your own button on Today", "Logging the same illness twice updates the existing entry"]}, {"v": "1.1", "date": "2027-01-01", "name": "Health, targets and history", "changes": ["Ongoing illness, injury and rest days, with a Recovered button", "More activities, plus ones you create", "Log again in one tap", "Targets, milestones and insights", "Calendar, search and filters in History", "Backup, restore and delete everything"]}, {"v": "1.0", "date": "2027-01-01", "name": "First version", "changes": ["Log squats, strength, running, gym and ill days", "Totals by week, month, year and all time", "Year calendar and weekly goal", "Spreadsheet export"]}];
+/* Saving: every change goes into a queue on this device first, then to the server.
+   Changes are merge patches, so sending one twice, or late after being offline, is safe. */
+window.store??=(()=>{
+const $=i=>document.getElementById(i),K='dayhue:',mem={};
+const rd=k=>{try{const v=localStorage.getItem(K+k);return v===null?mem[k]:JSON.parse(v)}catch{return mem[k]}},wr=(k,v)=>{mem[k]=v;try{v===undefined?localStorage.removeItem(K+k):localStorage.setItem(K+k,JSON.stringify(v))}catch{}};
+const isO=x=>x!==null&&typeof x==='object'&&!Array.isArray(x),patch=(a,b)=>{const o=isO(a)?{...a}:{};for(const[k,v]of Object.entries(b))if(v===null)delete o[k];else o[k]=isO(v)?patch(o[k],v):v;return o};
+let docs=rd('docs')||{},queue=rd('queue')||[],next=null,status=()=>{},busy=null,open,opened=new Promise(r=>open=r);
+const view=()=>{const d={...docs};for(const o of queue)if(o.del)delete d[o.doc];else d[o.doc]=patch(d[o.doc],o.patch);return d};
+const emit=()=>next?.({docs:Object.entries(view()).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}});
+const api=async(p,b)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch('/api/'+p,{method:b?'POST':'GET',signal:c.signal,...(b?{headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{})});let j={};try{j=await r.json()}catch{}return{s:r.status,...j}}finally{clearTimeout(t)}};
+const got=d=>{docs=d;wr('docs',d);wr('in',1);open();emit()};
+const say=()=>status(queue.length?`${navigator.onLine?"Can't reach the server":"You're offline"}. ${queue.length===1?'1 change is':queue.length+' changes are'} saved on this device and will sync later.`:'');
+/* returns true once nothing is waiting; throws only if the server refuses a change */
+const sync=()=>busy??=(async()=>{let bad=false;try{do{const n=queue.length,r=await api('log',n?{ops:queue.slice(0,n).map(({doc,del,patch})=>del?{doc,del}:{doc,patch})}:null);
+  if(r.s===401){lock();return false}
+  if(n&&(r.s===400||r.s===413)){queue=queue.slice(n);wr('queue',queue);emit();bad=true;continue}
+  if(r.s!==200||!r.docs)throw 0;queue=queue.slice(n);wr('queue',queue);got(r.docs)}while(queue.length)}catch{}finally{busy=null;say()}if(bad)throw new Error('refused');return!queue.length})();
+const add=async o=>{queue.push(o);wr('queue',queue);emit();const was=busy;await sync();if(was&&queue.length)await sync()};
+const ref=id=>({get:async()=>({exists:id in view()}),set:p=>add({doc:id,patch:p}),update:p=>add({doc:id,patch:p}),delete:()=>add({doc:id,del:true})});
+
+/* passcode */
+let code=(location.hash.match(/^#setup-([\w-]+)$/)||[])[1]||null;
+function lock(){const l=$('lock');if(!l.hidden)return;l.hidden=false;$('lt').textContent=code?'Choose a passcode':'Welcome back';$('lp').textContent=code?"At least 8 characters. You'll enter it once on each device.":'Enter your passcode. This device will stay signed in.';$('l2').hidden=!code;$('pc').autocomplete=code?'new-password':'current-password';$('pc').focus()}
+$('lf').onsubmit=async e=>{e.preventDefault();const p=$('pc').value,m=t=>{$('le').textContent=t};if(code&&p.length<8)return m('Use at least 8 characters.');if(code&&p!==$('pc2').value)return m("Those don't match.");if(!p)return;
+ m('');$('lb').disabled=true;try{const r=await api(code?'setup':'login',code?{code,pass:p}:{pass:p});
+  if(r.s===200){if(code){code=null;history.replaceState(null,'','/')}$('pc').value=$('pc2').value='';$('lock').hidden=true;got(r.docs);sync().catch(()=>{})}
+  else if(r.s===429)m('Too many wrong tries. Wait 15 minutes, then try again.');
+  else if(r.s===409)m('No passcode is set yet. Open your setup link first.');
+  else if(code&&r.s===403){code=null;$('lock').hidden=true;history.replaceState(null,'','/');lock();m('That setup link has been used. Enter your passcode.')}
+  else m(r.s===403?"That passcode isn't right.":'Something went wrong. Try again.')}catch{m("Can't connect. Check your signal and try again.")}$('lb').disabled=false};
+async function signOut(){if(queue.length){await sync().catch(()=>{});if(queue.length)return false}try{const r=await api('logout',{});if(r.s!==200&&r.s!==401)return false}catch{return false}for(const k of['docs','queue','in'])wr(k,undefined);location.replace('/');return true}
+
+/* files: the share sheet on a phone, a download elsewhere */
+async function save({filename,data}){const f=new File([data],filename,{type:filename.endsWith('.csv')?'text/csv':'application/json'});
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))return navigator.share({files:[f]});
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+
+if(location.protocol!=='file:'){if(code)lock();else{if(rd('in'))open();sync().then(()=>{if(!rd('in')&&$('lock').hidden){lock();$('le').textContent="Can't connect. Check your signal and try again."}},()=>{})}
+ addEventListener('online',()=>{if(rd('in'))sync().catch(()=>{})});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&rd('in'))sync().catch(()=>{})});setInterval(()=>{if(queue.length&&!document.hidden)sync().catch(()=>{})},30000);
+ navigator.serviceWorker?.register('/sw.js').catch(()=>{})}
+return{signOut,onStatus:f=>{status=f;say()},use:async n=>{if(n==='downloads')return{save};if(n!=='db')return null;await opened;return{collection:()=>({doc:ref,onSnapshot:f=>{next=f;emit()}})}}}})();
+}</script><script>{
+const VERSIONS=[{"v": "3.0", "date": "2027-01-01", "name": "Its own home", "changes": ["Opens at its own address, with no Claude login", "Protected by your own passcode, entered once per device", "Works offline and syncs when you're back online", "Installs on your phone with the Dayhue icon"]}, {"v": "2.2", "date": "2027-01-01", "name": "Version history", "changes": ["See what changed in each version, under Options"]}, {"v": "2.1", "date": "2027-01-01", "name": "Dayhue", "changes": ["New name and app icon", "Backups and exports are now named Dayhue; older backups still restore"]}, {"v": "2.0", "date": "2027-01-01", "name": "Colourful redesign", "changes": ["A colour and icon for every activity, across buttons, charts and calendars", "Goal ring and bold headers", "Logging slides up from the bottom of the screen", "Add to a past day straight from History"]}, {"v": "1.2", "date": "2027-01-01", "name": "Your own activities", "changes": ["Add your own button on Today", "Logging the same illness twice updates the existing entry"]}, {"v": "1.1", "date": "2027-01-01", "name": "Health, targets and history", "changes": ["Ongoing illness, injury and rest days, with a Recovered button", "More activities, plus ones you create", "Log again in one tap", "Targets, milestones and insights", "Calendar, search and filters in History", "Backup, restore and delete everything"]}, {"v": "1.0", "date": "2027-01-01", "name": "First version", "changes": ["Log squats, strength, running, gym and ill days", "Totals by week, month, year and all time", "Year calendar and weekly goal", "Spreadsheet export"]}];
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* activities: n name, u unit, k kind (num, dist, dur, lift), s step, q presets */
 const BASE={squats:{c:'#ff7352',n:'Squats',u:'squats',k:'num',s:10,q:[25,50,100,150]},strength:{c:'#6f9bff',n:'Strength',u:'sets',k:'lift'},running:{c:'#2fd693',n:'Running',u:'km',k:'dist',s:.5,q:[3,5,8,10]},gym:{c:'#b08bff',n:'Gym',u:'min',k:'dur',s:5,q:[30,45,60,90]},
@@ -140,7 +192,7 @@ const used=()=>{const s=new Set(E.map(e=>e.t));return Object.keys(T).filter(k=>s
 let q=Promise.resolve();
 const merge=(m,x)=>q=q.catch(()=>{}).then(async()=>{const r=col.doc(m);if(months[m]||(await r.get()).exists)await r.update(x);else await r.set(x)});
 const put=(m,id,v)=>merge(m,{e:{[id]:v}}),conf=x=>merge('settings',x);
-const fail=()=>toast("That didn't save. Check your connection and try again.");
+const fail=()=>toast("That didn't save. Try again.");
 async function store(e,old){const{id,...b}=e;await put(e.d.slice(0,7),id,b);if(old&&old.d.slice(0,7)!==e.d.slice(0,7))await put(old.d.slice(0,7),id,null)}
 const strip=e=>put(e.d.slice(0,7),e.id,null),nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function toast(t,undo){clearTimeout(tt);const b=$('toast');b.textContent='';const s=document.createElement('span');s.textContent=t;b.append(s);if(undo){const u=document.createElement('button');u.textContent='Undo';u.onclick=()=>{b.hidden=true;undo().catch(fail)};b.append(u)}b.hidden=false;tt=setTimeout(()=>b.hidden=true,6000)}
@@ -254,7 +306,7 @@ function options(force){if(!force&&$('opt').contains(document.activeElement)&&/I
  <div class="sec"><h3>On the Today screen</h3><p class="dim">Tap to show or hide. The rest stay under More activities.</p><div class="row" style="gap:8px">${live().map(k=>btn('fv',k,T[k].n,F.includes(k),'chip')).join('')}</div></div>
  <div class="sec"><h3>New activity</h3><p class="dim">Anything you can count, such as lunges in reps or yoga in min.</p><div class="cols" style="grid-template-columns:1fr 1fr"><label>Name<input id="an" maxlength="24" value="${esc(opt.an)}" autocomplete="off"></label><label>Counted in<input id="au" maxlength="12" list="aus" value="${esc(opt.au)}" autocomplete="off"></label></div><datalist id="aus"><option>reps<option>min<option>km<option>sets<option>steps</datalist><button type="button" class="chip" id="aadd" style="margin-top:12px" ${ready?'':'disabled'}>Add activity</button>
  ${live().filter(k=>!BASE[k]).map(k=>`<div class="it"><div>${esc(T[k].n)} <span class="dim">${esc(T[k].u)}</span></div><button data-ax="${esc(k)}">Remove</button></div>`).join('')}</div>
- <div class="sec"><h3>Your data</h3><p class="dim">Private to you and kept in your Claude account. A backup holds everything; the spreadsheet is a CSV.</p><div class="row" style="gap:8px">${dl?'<button type="button" class="chip" id="bak">Back up</button><button type="button" class="chip" id="csv">Spreadsheet</button>':''}<button type="button" class="chip" id="res" ${ready?'':'disabled'}>Restore a backup</button><button type="button" id="del" style="color:light-dark(#c2260c,#ff8a70)" ${ready?'':'disabled'}>${wipe?'Tap again to delete everything for good':'Delete everything'}</button></div><input type="file" id="rf" accept=".json,application/json" hidden></div>
+ <div class="sec"><h3>Your data</h3><p class="dim">Kept in your own private storage behind your passcode, with a copy on this device so it works offline. A backup holds everything; the spreadsheet is a CSV.</p><div class="row" style="gap:8px">${dl?'<button type="button" class="chip" id="bak">Back up</button><button type="button" class="chip" id="csv">Spreadsheet</button>':''}<button type="button" class="chip" id="res" ${ready?'':'disabled'}>Restore a backup</button><button type="button" id="del" style="color:light-dark(#c2260c,#ff8a70)" ${ready?'':'disabled'}>${wipe?'Tap again to delete everything for good':'Delete everything'}</button><button type="button" id="out">Sign out</button></div><input type="file" id="rf" accept=".json,application/json" hidden></div>
  <div class="sec"><h3>Version history</h3><p class="dim">You're on version ${esc(VERSIONS[0].v)}.</p>${VERSIONS.map((x,i)=>`<details class="ver" data-v="${esc(x.v)}" ${i?'':'open'}><summary><b>${esc(x.v)}</b><span>${esc(x.name)}</span><span class="dim">${fd(D(x.date),DMY)}</span></summary><ul>${x.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></details>`).join('')}</div>`}
 
 /* entry form */
@@ -327,6 +379,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-d]'
   case'allh':day=null;draw();break;case'more':shown+=40;hist();break;
  case'bak':keepT(dl.save({filename:`dayhue-${today()}.json`,data:JSON.stringify({app:'dayhue',version:1,settings:C,entries:E},null,1)}));break;
  case'csv':{const c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},r=[['Date','End date','Activity','Detail','Amount','Unit','Minutes','Weight kg','Reps','Note'],...E.map(x=>[x.d,x.t==='sick'?(x.end===''?'ongoing':endOf(x)):'',T[x.t]?.n||'Health',x.ex||x.kind||'',val(x)||'',T[x.t]?.u||'',mins(x)?r1(mins(x)):'',x.kg||'',x.reps||'',x.note||''])];keepT(dl.save({filename:'dayhue.csv',data:r.map(z=>z.map(c).join(',')).join('\n')}));break}
+ case'out':window.store.signOut?.().then(ok=>{if(!ok)toast("Couldn't sign out. Go online so everything can sync first.")});break;
  case'res':$('rf').click();break;
  case'del':if(!wipe){wipe=true;options(1);break}wipe=false;q=q.catch(()=>{}).then(async()=>{for(const m of Object.keys(months))await col.doc(m).delete()});q.then(()=>toast('Everything deleted.'),fail);options(1)}
 });
@@ -334,19 +387,15 @@ $('opt').addEventListener('change',e=>{if(e.target.id==='rf'&&e.target.files[0])
 addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t!==tab&&$('v-'+t)){tab=t;draw();scrollTo(0,0)}});
 let last=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&last!==today()){last=today();if(form&&!form.d)$('d').value=last;draw()}});
 
-async function start(s){if(s){form=s.form||null;per=s.per||per;flt=s.flt||flt;opt=s.opt||{};}const t0=location.hash.slice(1);if(t0&&$('v-'+t0))tab=t0;
- if(form&&form.t!=='sick'&&!T[form.t])form=null;fdraw();draw();
- window.claude?.hot?.snapshot?.(()=>({form:form&&form.t!=='sick'&&!BASE[form.t]?null:form,per,flt,opt}));
- const say=t=>{$('stat').textContent=t;$('stat').hidden=!t},tm=setTimeout(()=>say("Can't reach your saved log yet. Still trying."),10000);
- const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):null;
- const[db,user]=await Promise.all([use('db'),use('user')]),id=await user?.id();
- if(!db||!id){clearTimeout(tm);return say('Sign in to Claude and open this page there to save your log.')}
- use('downloads')?.then(d=>{dl=d;if(tab==='options')options()});
- col=db.collection('data/users/'+id);
+async function start(){const t0=location.hash.slice(1);if(t0&&$('v-'+t0))tab=t0;
+ draw();
+ const say=t=>{$('stat').textContent=t;$('stat').hidden=!t};
+ const db=await window.store.use('db');col=db.collection();say('');
+ window.store.use('downloads').then(d=>{dl=d;if(tab==='options')options()});
  col.onSnapshot(sn=>{const M={},L=[];C={goal:3,fav:null,acts:{},targets:{}};for(const d of sn.docs)if(d.id==='settings'){const b=d.data();C={goal:Math.min(7,Math.max(1,b.goal|0||3)),fav:b.fav,acts:b.acts||{},targets:b.targets||{}}}
   T={...BASE};for(const[i,[k,a]]of Object.entries(C.acts).sort((x,y)=>x[0]<y[0]?-1:1).entries())if(a?.n&&a.u)T[k]={c:XC[i%XC.length],n:String(a.n),u:String(a.u),k:/^(min|mins|minutes)$/i.test(a.u)?'dur':'num',s:/^steps$/i.test(a.u)?500:/^(km|sets)$/i.test(a.u)?1:5,q:/^steps$/i.test(a.u)?[2000,5000,8000,10000]:[5,10,20,30],off:!!a.off};
   for(const d of sn.docs){M[d.id]=1;if(d.id!=='settings')for(const[i,e]of Object.entries(d.data().e||{}))if(okE(e)&&(e.t==='sick'||T[e.t]))L.push({...e,id:i})}
   L.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(b.at||0)-(a.at||0));E=L;months=M;
-  if(!sn.metadata.fromCache){clearTimeout(tm);ready=true;say('')}draw()},()=>{clearTimeout(tm);ready=false;say('Lost the connection to your log. Reopen the page to carry on.');draw()})}
-const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data);
+  ready=true;draw()});window.store.onStatus?.(say)}
+start();
 }</script></body></html>

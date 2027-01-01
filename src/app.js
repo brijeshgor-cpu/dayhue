@@ -29,7 +29,7 @@ const used=()=>{const s=new Set(E.map(e=>e.t));return Object.keys(T).filter(k=>s
 let q=Promise.resolve();
 const merge=(m,x)=>q=q.catch(()=>{}).then(async()=>{const r=col.doc(m);if(months[m]||(await r.get()).exists)await r.update(x);else await r.set(x)});
 const put=(m,id,v)=>merge(m,{e:{[id]:v}}),conf=x=>merge('settings',x);
-const fail=()=>toast("That didn't save. Check your connection and try again.");
+const fail=()=>toast("That didn't save. Try again.");
 async function store(e,old){const{id,...b}=e;await put(e.d.slice(0,7),id,b);if(old&&old.d.slice(0,7)!==e.d.slice(0,7))await put(old.d.slice(0,7),id,null)}
 const strip=e=>put(e.d.slice(0,7),e.id,null),nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function toast(t,undo){clearTimeout(tt);const b=$('toast');b.textContent='';const s=document.createElement('span');s.textContent=t;b.append(s);if(undo){const u=document.createElement('button');u.textContent='Undo';u.onclick=()=>{b.hidden=true;undo().catch(fail)};b.append(u)}b.hidden=false;tt=setTimeout(()=>b.hidden=true,6000)}
@@ -143,7 +143,7 @@ function options(force){if(!force&&$('opt').contains(document.activeElement)&&/I
  <div class="sec"><h3>On the Today screen</h3><p class="dim">Tap to show or hide. The rest stay under More activities.</p><div class="row" style="gap:8px">${live().map(k=>btn('fv',k,T[k].n,F.includes(k),'chip')).join('')}</div></div>
  <div class="sec"><h3>New activity</h3><p class="dim">Anything you can count, such as lunges in reps or yoga in min.</p><div class="cols" style="grid-template-columns:1fr 1fr"><label>Name<input id="an" maxlength="24" value="${esc(opt.an)}" autocomplete="off"></label><label>Counted in<input id="au" maxlength="12" list="aus" value="${esc(opt.au)}" autocomplete="off"></label></div><datalist id="aus"><option>reps<option>min<option>km<option>sets<option>steps</datalist><button type="button" class="chip" id="aadd" style="margin-top:12px" ${ready?'':'disabled'}>Add activity</button>
  ${live().filter(k=>!BASE[k]).map(k=>`<div class="it"><div>${esc(T[k].n)} <span class="dim">${esc(T[k].u)}</span></div><button data-ax="${esc(k)}">Remove</button></div>`).join('')}</div>
- <div class="sec"><h3>Your data</h3><p class="dim">Private to you and kept in your Claude account. A backup holds everything; the spreadsheet is a CSV.</p><div class="row" style="gap:8px">${dl?'<button type="button" class="chip" id="bak">Back up</button><button type="button" class="chip" id="csv">Spreadsheet</button>':''}<button type="button" class="chip" id="res" ${ready?'':'disabled'}>Restore a backup</button><button type="button" id="del" style="color:light-dark(#c2260c,#ff8a70)" ${ready?'':'disabled'}>${wipe?'Tap again to delete everything for good':'Delete everything'}</button></div><input type="file" id="rf" accept=".json,application/json" hidden></div>
+ <div class="sec"><h3>Your data</h3><p class="dim">Kept in your own private storage behind your passcode, with a copy on this device so it works offline. A backup holds everything; the spreadsheet is a CSV.</p><div class="row" style="gap:8px">${dl?'<button type="button" class="chip" id="bak">Back up</button><button type="button" class="chip" id="csv">Spreadsheet</button>':''}<button type="button" class="chip" id="res" ${ready?'':'disabled'}>Restore a backup</button><button type="button" id="del" style="color:light-dark(#c2260c,#ff8a70)" ${ready?'':'disabled'}>${wipe?'Tap again to delete everything for good':'Delete everything'}</button><button type="button" id="out">Sign out</button></div><input type="file" id="rf" accept=".json,application/json" hidden></div>
  <div class="sec"><h3>Version history</h3><p class="dim">You're on version ${esc(VERSIONS[0].v)}.</p>${VERSIONS.map((x,i)=>`<details class="ver" data-v="${esc(x.v)}" ${i?'':'open'}><summary><b>${esc(x.v)}</b><span>${esc(x.name)}</span><span class="dim">${fd(D(x.date),DMY)}</span></summary><ul>${x.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></details>`).join('')}</div>`}
 
 /* entry form */
@@ -216,6 +216,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-d]'
   case'allh':day=null;draw();break;case'more':shown+=40;hist();break;
  case'bak':keepT(dl.save({filename:`dayhue-${today()}.json`,data:JSON.stringify({app:'dayhue',version:1,settings:C,entries:E},null,1)}));break;
  case'csv':{const c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},r=[['Date','End date','Activity','Detail','Amount','Unit','Minutes','Weight kg','Reps','Note'],...E.map(x=>[x.d,x.t==='sick'?(x.end===''?'ongoing':endOf(x)):'',T[x.t]?.n||'Health',x.ex||x.kind||'',val(x)||'',T[x.t]?.u||'',mins(x)?r1(mins(x)):'',x.kg||'',x.reps||'',x.note||''])];keepT(dl.save({filename:'dayhue.csv',data:r.map(z=>z.map(c).join(',')).join('\n')}));break}
+ case'out':window.store.signOut?.().then(ok=>{if(!ok)toast("Couldn't sign out. Go online so everything can sync first.")});break;
  case'res':$('rf').click();break;
  case'del':if(!wipe){wipe=true;options(1);break}wipe=false;q=q.catch(()=>{}).then(async()=>{for(const m of Object.keys(months))await col.doc(m).delete()});q.then(()=>toast('Everything deleted.'),fail);options(1)}
 });
@@ -223,18 +224,14 @@ $('opt').addEventListener('change',e=>{if(e.target.id==='rf'&&e.target.files[0])
 addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t!==tab&&$('v-'+t)){tab=t;draw();scrollTo(0,0)}});
 let last=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&last!==today()){last=today();if(form&&!form.d)$('d').value=last;draw()}});
 
-async function start(s){if(s){form=s.form||null;per=s.per||per;flt=s.flt||flt;opt=s.opt||{};}const t0=location.hash.slice(1);if(t0&&$('v-'+t0))tab=t0;
- if(form&&form.t!=='sick'&&!T[form.t])form=null;fdraw();draw();
- window.claude?.hot?.snapshot?.(()=>({form:form&&form.t!=='sick'&&!BASE[form.t]?null:form,per,flt,opt}));
- const say=t=>{$('stat').textContent=t;$('stat').hidden=!t},tm=setTimeout(()=>say("Can't reach your saved log yet. Still trying."),10000);
- const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):null;
- const[db,user]=await Promise.all([use('db'),use('user')]),id=await user?.id();
- if(!db||!id){clearTimeout(tm);return say('Sign in to Claude and open this page there to save your log.')}
- use('downloads')?.then(d=>{dl=d;if(tab==='options')options()});
- col=db.collection('data/users/'+id);
+async function start(){const t0=location.hash.slice(1);if(t0&&$('v-'+t0))tab=t0;
+ draw();
+ const say=t=>{$('stat').textContent=t;$('stat').hidden=!t};
+ const db=await window.store.use('db');col=db.collection();say('');
+ window.store.use('downloads').then(d=>{dl=d;if(tab==='options')options()});
  col.onSnapshot(sn=>{const M={},L=[];C={goal:3,fav:null,acts:{},targets:{}};for(const d of sn.docs)if(d.id==='settings'){const b=d.data();C={goal:Math.min(7,Math.max(1,b.goal|0||3)),fav:b.fav,acts:b.acts||{},targets:b.targets||{}}}
   T={...BASE};for(const[i,[k,a]]of Object.entries(C.acts).sort((x,y)=>x[0]<y[0]?-1:1).entries())if(a?.n&&a.u)T[k]={c:XC[i%XC.length],n:String(a.n),u:String(a.u),k:/^(min|mins|minutes)$/i.test(a.u)?'dur':'num',s:/^steps$/i.test(a.u)?500:/^(km|sets)$/i.test(a.u)?1:5,q:/^steps$/i.test(a.u)?[2000,5000,8000,10000]:[5,10,20,30],off:!!a.off};
   for(const d of sn.docs){M[d.id]=1;if(d.id!=='settings')for(const[i,e]of Object.entries(d.data().e||{}))if(okE(e)&&(e.t==='sick'||T[e.t]))L.push({...e,id:i})}
   L.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(b.at||0)-(a.at||0));E=L;months=M;
-  if(!sn.metadata.fromCache){clearTimeout(tm);ready=true;say('')}draw()},()=>{clearTimeout(tm);ready=false;say('Lost the connection to your log. Reopen the page to carry on.');draw()})}
-const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data);
+  ready=true;draw()});window.store.onStatus?.(say)}
+start();

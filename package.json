@@ -3,9 +3,12 @@
   "private": true,
   "scripts": {
     "build": "python3 build.py",
-    "test": "node tests/logging.test.cjs && node tests/flows.test.cjs"
+    "test": "python3 build.py && node tests/logging.test.cjs && node tests/flows.test.cjs && node tests/server.test.cjs",
+    "deploy": "python3 build.py && wrangler deploy"
   },
   "devDependencies": {
+    "@fontsource-variable/figtree": "^5.0.0",
+    "wrangler": "^4.20.0",
     "playwright": "^1.40.0"
   }
 }

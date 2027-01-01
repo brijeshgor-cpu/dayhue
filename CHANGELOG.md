@@ -2,6 +2,13 @@
 
 Generated from `src/versions.json`; don't edit it directly.
 
+## 3.0 Its own home (2027-01-01)
+
+- Opens at its own address, with no Claude login
+- Protected by your own passcode, entered once per device
+- Works offline and syncs when you're back online
+- Installs on your phone with the Dayhue icon
+
 ## 2.2 Version history (2027-01-01)
 
 - See what changed in each version, under Options
