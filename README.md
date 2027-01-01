@@ -43,6 +43,7 @@ Then open `https://<your address>/#setup-<SETUP_CODE>` and choose a passcode.
 | `src/store.js` | Saving, syncing, offline queue and the passcode screen |
 | `src/sw.js` | Keeps the app on the device so it opens offline |
 | `worker/index.js` | The server: passcode, devices and the log |
+| `src/quotes.json` | Daily quotes, with a gentler set for ill days |
 | `src/versions.json` | Version history, shown in Options; also makes `CHANGELOG.md` |
 | `public/icons/` | App icon as SVG and PNG |
 | `public/index.html`, `public/sw.js` | Generated from `src/`; don't edit them directly |

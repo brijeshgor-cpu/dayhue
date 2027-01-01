@@ -2,6 +2,13 @@
 
 Generated from `src/versions.json`; don't edit it directly.
 
+## 3.1 Daily quotes (2027-01-01)
+
+- A new motivational quote on Today each day; tap it for another
+- Gentler quotes on days you're ill
+- Turn quotes off in Options
+- The weekly goal message no longer asks for more days than the week has left
+
 ## 3.0 Its own home (2027-01-01)
 
 - Opens at its own address, with no Claude login

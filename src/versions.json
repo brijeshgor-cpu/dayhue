@@ -1,4 +1,5 @@
 [
+  {"v": "3.1", "date": "2027-01-01", "name": "Daily quotes", "changes": ["A new motivational quote on Today each day; tap it for another", "Gentler quotes on days you're ill", "Turn quotes off in Options", "The weekly goal message no longer asks for more days than the week has left"]},
   {"v": "3.0", "date": "2027-01-01", "name": "Its own home", "changes": ["Opens at its own address, with no Claude login", "Protected by your own passcode, entered once per device", "Works offline and syncs when you're back online", "Installs on your phone with the Dayhue icon"]},
   {"v": "2.2", "date": "2027-01-01", "name": "Version history", "changes": ["See what changed in each version, under Options"]},
   {"v": "2.1", "date": "2027-01-01", "name": "Dayhue", "changes": ["New name and app icon", "Backups and exports are now named Dayhue; older backups still restore"]},

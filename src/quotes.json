@@ -1,0 +1,43 @@
+{
+  "active": [
+    ["A journey of a thousand miles begins with a single step.", "Lao Tzu"],
+    ["No human is limited.", "Eliud Kipchoge"],
+    ["Small days still count."],
+    ["You don't have to feel ready. You just have to begin."],
+    ["Ten minutes beats none."],
+    ["Nobody regrets the workout they did."],
+    ["Strong is built on ordinary days."],
+    ["Do it for the you who checks this page next year."],
+    ["Slow progress is still progress."],
+    ["Showing up is the hard part. The rest is reps."],
+    ["Every coloured day is proof you can."],
+    ["Start small. Stay with it."],
+    ["Today's effort is tomorrow's easy."],
+    ["Your only competition is last month's you."],
+    ["Motivation comes and goes. Habits stay."],
+    ["One good session can turn a day around."],
+    ["Make it easy to start and hard to stop."],
+    ["You've done harder things than this."],
+    ["Big totals are just small numbers, repeated."],
+    ["Missed yesterday? Today is wide open."],
+    ["Move a little. Feel a lot better."],
+    ["Consistency looks boring until you see the results."],
+    ["Your body keeps every promise you keep to it."],
+    ["The best workout is the one you'll actually do."],
+    ["A year from now, you'll be glad you logged today."],
+    ["Progress hides in the days you nearly skipped."],
+    ["Less perfect. More often."],
+    ["Energy follows action."],
+    ["Turn up, warm up, and see what happens."],
+    ["Colour in today."]
+  ],
+  "ill": [
+    ["Rest is part of training."],
+    ["Get well first. The squats will wait."],
+    ["Recovering is today's workout."],
+    ["Taking it easy now gets you back sooner."],
+    ["A few quiet days won't undo your progress."],
+    ["Listen to your body. It's doing hard work already."],
+    ["Water, sleep, repeat."]
+  ]
+}
