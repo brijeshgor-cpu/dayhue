@@ -1,4 +1,5 @@
 [
+  {"v": "3.3.1", "date": "2027-01-02", "name": "Weeks from Monday", "changes": ["The month chart on Progress now marks each Monday, to match the rest of the app"]},
   {"v": "3.3", "date": "2027-01-02", "name": "Calorie estimates", "changes": ["Add your weight in Options to see rough calories for each activity", "Totals on Progress for any week, month or year", "Set light, moderate or hard for your own activities", "Updating your weight leaves older estimates as they were"]},
   {"v": "3.2", "date": "2027-01-01", "name": "One-screen Today", "changes": ["Everything on Today fits one phone screen, with no scrolling", "Activity buttons show this week's total, and a bar for any target", "This week, Targets and Worth noting are now on Progress", "More activities and Log again are rows you swipe sideways"]},
   {"v": "3.1", "date": "2027-01-01", "name": "Daily quotes", "changes": ["A new motivational quote on Today each day; tap it for another", "Gentler quotes on days you're ill", "Turn quotes off in Options", "The weekly goal message no longer asks for more days than the week has left"]},

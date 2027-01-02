@@ -108,7 +108,7 @@ function prog(){const t=today(),[a,b]=range(off),n=new Date();if(flt!=='all'&&!T
  let c='';if(per!=='all'){const[x,y]=range(off-1),el=off===0?gap(key(a),t):1e4,e=add(x,el)<y?add(x,el):y,d=r1(tot-sum(x,e)),w=off===0?'at this point last '+per:'the '+per+' before';
   c=key(y)<first()?'Nothing earlier to compare with yet':d===0?`Same as ${w}`:`${nf(Math.abs(d))} ${d>0?'more':'fewer'} than ${w}`;if(d<0&&flt!=='all'&&T[flt].k==='dist')c=c.replace('fewer','less')}
  $('cmp').textContent=c;
- const B=[],dy=per==='week'||per==='month';if(dy)for(let d=a;d<=b;d=add(d,1)){const k=key(d);B.push({v:amt(k),l:fd(d,{weekday:'short',...DM}),x:per==='week'?fd(d,{weekday:'short'}):[1,8,15,22,29].includes(d.getDate())?d.getDate():'',s:ill(k)||rest(k),d:k})}
+ const B=[],dy=per==='week'||per==='month';if(dy)for(let d=a;d<=b;d=add(d,1)){const k=key(d);B.push({v:amt(k),l:fd(d,{weekday:'short',...DM}),x:per==='week'?fd(d,{weekday:'short'}):d.getDay()===1?'Mon<br>'+d.getDate():'',s:ill(k)||rest(k),d:k})}
  else if(per==='quarter')for(let d=mon(a),i=0;d<=b;d=add(d,7),i++){const x=d<a?a:d,z=add(d,6)>b?b:add(d,6);B.push({v:sum(x,z),l:fd(x,DM)+' to '+fd(z,DM),x:i%3?'':fd(x,DM)})}
  else if(per==='year')for(let i=0;i<12;i++){const d=new Date(a.getFullYear(),i,1);B.push({v:sum(d,new Date(a.getFullYear(),i+1,0)),l:fd(d,{month:'long'}),x:fd(d,{month:'narrow'}),m:(a.getFullYear()-n.getFullYear())*12+i-n.getMonth()})}
  else for(let y=a.getFullYear();y<=b.getFullYear();y++)B.push({v:sum(new Date(y,0,1),new Date(y,11,31)),l:y,x:y});

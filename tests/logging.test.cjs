@@ -20,6 +20,14 @@ await nav('progress');A.match(await c.textContent('#best'),/Estimated calories25
 // a later weight leaves earlier entries alone
 await c.evaluate(()=>{const s=S.settings;s.weights={'2026-12-01':60,'2027-01-01':90}});await c.click('nav a[href="#today"]');await c.click('.gear');await w(c);await c.fill('#kgw','80');await c.click('#kgs');await w(c);await nav('history');const h2=await c.textContent('#hist');A.match(h2,/about 600 kcal/);A.match(h2,/about 30 kcal/);
 await nav('today');await c.click('.gear');await w(c);await c.click('#kgo');await w(c);A.match(await c.textContent('#opt'),/Off\. Add your weight/);await nav('history');A.ok(!/kcal/.test(await c.textContent('#hist')))}
+// weeks run Monday to Sunday everywhere: Sunday 3 Jan belongs with Monday 28 Dec, not Monday 4 Jan
+{const sun={t:'squats',d:'2027-01-03',v:10,at:3},M={settings:{goal:3,targets:{x:{t:'squats',v:100,by:'amt',per:'week'}}},'2026-12':{e:{a:{t:'squats',d:'2026-12-27',v:1,at:1},b:{t:'squats',d:'2026-12-28',v:5,at:2}}},'2027-01':{e:{c:sun}}};
+const c=await mk(M,390,'light','2027-01-03T12:00:00Z'),nav=async h=>{await c.click(`nav a[href="#${h}"]`);await w(c)};
+A.match((await c.textContent('#week')).replace(/\s/g,''),/^MonTueWedThuFriSatSun$/);A.match(await c.textContent('#ring'),/^2\/3/);
+await nav('progress');A.match(await c.textContent('#tg'),/15 of 100/);A.deepEqual((await c.locator('#ax span').allTextContents()).filter(Boolean),['Mon4','Mon11','Mon18','Mon25']);await ov(c,'mon');await c.screenshot({path:OUT+'mon.png'});
+await c.click('[data-p=week]');await w(c);A.equal(await c.textContent('#pname'),'28 Dec to 3 Jan 2027');
+await nav('history');A.match(await c.textContent('#cal'),/^MonTueWedThuFriSatSun/);
+const d=await mk(M,390,'light','2027-01-04T12:00:00Z');A.match(await d.textContent('#ring'),/^0\/3/,'a new week starts on Monday')}
 const p=await mk(real,390,'light','2027-01-01T12:00:00Z');
 const Q=require('../src/quotes.json'),qs=k=>Q[k].map(x=>x[0]),q=()=>p.textContent('#quote span');
 let one=await q();A.ok(qs('ill').includes(one),'ill day gets a gentle quote');await p.click('#quote');const two=await q();A.ok(two!==one&&qs('ill').includes(two));
