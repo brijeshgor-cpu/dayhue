@@ -43,6 +43,7 @@ Then open `https://<your address>/#setup-<SETUP_CODE>` and choose a passcode.
 | `src/store.js` | Saving, syncing, offline queue and the passcode screen |
 | `src/sw.js` | Keeps the app on the device so it opens offline |
 | `worker/index.js` | The server: passcode, devices and the log |
+| `src/energy.js` | Calorie estimates and the figures behind them |
 | `src/quotes.json` | Daily quotes, with a gentler set for ill days |
 | `src/versions.json` | Version history, shown in Options; also makes `CHANGELOG.md` |
 | `public/icons/` | App icon as SVG and PNG |
@@ -60,6 +61,6 @@ Pushing here doesn't update the live app; `npm run deploy` does.
 
 ## How entries are stored
 
-One document per month (`2027-01`), each holding its entries by id, plus a `settings` document for the weekly goal,
+One document per month (`2027-01`), each holding its entries by id, plus a `settings` document for the weekly goal, weight,
 targets, custom activities and the activities shown on Today. Keep these names when changing the code, so existing
 entries still load.

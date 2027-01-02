@@ -2,6 +2,13 @@
 
 Generated from `src/versions.json`; don't edit it directly.
 
+## 3.3 Calorie estimates (2027-01-02)
+
+- Add your weight in Options to see rough calories for each activity
+- Totals on Progress for any week, month or year
+- Set light, moderate or hard for your own activities
+- Updating your weight leaves older estimates as they were
+
 ## 3.2 One-screen Today (2027-01-01)
 
 - Everything on Today fits one phone screen, with no scrolling

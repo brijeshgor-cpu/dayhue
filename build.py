@@ -11,7 +11,7 @@ versions = json.loads(part("versions.json"))
 page = (
     part("head.html") + "<style>" + part("style.css") + "</style></head><body>"
     + part("body.html") + "<script>{\n" + part("store.js") + "}</script><script>{\nconst VERSIONS="
-    + json.dumps(versions, ensure_ascii=False).replace("<", "\\u003c") + ";\nconst QUOTES=" + json.dumps(json.loads(part("quotes.json")), ensure_ascii=False).replace("<", "\\u003c") + ";\n" + part("app.js") + "}</script></body></html>\n"
+    + json.dumps(versions, ensure_ascii=False).replace("<", "\\u003c") + ";\nconst QUOTES=" + json.dumps(json.loads(part("quotes.json")), ensure_ascii=False).replace("<", "\\u003c") + ";\n" + part("energy.js") + part("app.js") + "}</script></body></html>\n"
 )
 (root / "public/index.html").write_text(page, encoding="utf-8")
 stamp = hashlib.sha256((page + part("sw.js")).encode()).hexdigest()[:12]
