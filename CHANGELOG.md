@@ -2,6 +2,11 @@
 
 Generated from `src/versions.json`; don't edit it directly.
 
+## 3.3.2 Updates itself (2027-01-02)
+
+- Dayhue now loads new versions by itself when you open it
+- Progress shows where to add your weight for calories
+
 ## 3.3.1 Weeks from Monday (2027-01-02)
 
 - The month chart on Progress now marks each Monday, to match the rest of the app

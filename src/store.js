@@ -37,5 +37,7 @@ async function save({filename,data}){const f=new File([data],filename,{type:file
 
 if(location.protocol!=='file:'){if(code)lock();else{if(rd('in'))open();sync().then(()=>{if(!rd('in')&&$('lock').hidden){lock();$('le').textContent="Can't connect. Check your signal and try again."}},()=>{})}
  addEventListener('online',()=>{if(rd('in'))sync().catch(()=>{})});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&rd('in'))sync().catch(()=>{})});setInterval(()=>{if(queue.length&&!document.hidden)sync().catch(()=>{})},30000);
- navigator.serviceWorker?.register('/sw.js').catch(()=>{})}
+ /* A phone keeps the app suspended for days, so look for a new version on every return and reload into it, never while something is being typed. */
+ const sw=navigator.serviceWorker;if(sw){let had=!!sw.controller,stale=false;const swap=()=>{if(stale&&!document.hidden&&$('f').hidden&&$('lock').hidden&&!/^(INPUT|SELECT)$/.test(document.activeElement?.tagName)){stale=false;location.reload()}};
+  sw.addEventListener('controllerchange',()=>{if(had)stale=true;had=true;swap()});sw.register('/sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden){swap();r.update().catch(()=>{})}})).catch(()=>{});setInterval(swap,5000)}}
 return{signOut,onStatus:f=>{status=f;say()},use:async n=>{if(n==='downloads')return{save};if(n!=='db')return null;await opened;return{collection:()=>({doc:ref,onSnapshot:f=>{next=f;emit()}})}}}})();

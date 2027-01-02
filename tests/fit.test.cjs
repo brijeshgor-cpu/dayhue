@@ -1,6 +1,6 @@
 // Today must fit one phone screen without scrolling.
 const{chromium}=require('playwright'),A=require('assert'),http=require('http'),fs=require('fs'),OUT=__dirname+'/out/';fs.mkdirSync(OUT,{recursive:true});
-const P=__dirname+'/../public',srv=http.createServer((q,r)=>{const f=P+(q.url==='/'?'/index.html':q.url);fs.existsSync(f)?r.end(fs.readFileSync(f)):(r.statusCode=404,r.end())}).listen(0);
+let ver=1;const P=__dirname+'/../public',srv=http.createServer((q,r)=>{if(q.url==='/api/log'){r.setHeader('content-type','application/json');return r.end('{"docs":{}}')}if(q.url==='/sw.js'){r.setHeader('content-type','text/javascript');return r.end(fs.readFileSync(P+'/sw.js')+'\n//'+ver)}if(q.url==='/')r.setHeader('content-type','text/html');const f=P+(q.url==='/'?'/index.html':q.url);fs.existsSync(f)?r.end(fs.readFileSync(f)):(r.statusCode=404,r.end())}).listen(0);
 const e={a:{t:'squats',d:'2027-01-01',v:100,at:1},b:{t:'sick',d:'2027-01-01',kind:'Flu',end:'',at:2},c:{t:'running',d:'2026-12-30',v:5,at:0}};
 (async()=>{const b=await chromium.launch(),U='http://localhost:'+srv.address().port+'/';
 const go=async(name,w,h,theme,fav,ill=true)=>{const c=await b.newContext({viewport:{width:w,height:h},colorScheme:theme,timezoneId:'Europe/London',serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',x=>{throw x});await p.clock.setFixedTime('2027-01-01T12:00:00Z');
@@ -11,4 +11,8 @@ console.log(name,JSON.stringify(m));await c.close();return m};
 const five=['squats','strength','running','stretching','walking'],eight=[...five,'gym','cycling','swimming'];
 const R=await Promise.all([go('iphone',393,763,'light',five),go('dark',393,763,'dark',five,false),go('small',375,633,'light',five),go('nine',393,763,'light',eight),go('browser',390,664,'light',five),go('desktop',1100,800,'light',five)]);
 for(const m of R){A.ok(m.over<=0,'scrolls');A.ok(m.side<=0);A.deepEqual(m.clip,[]);A.ok(m.low<=0)}
+// a new version loads by itself on return, but never over a half-typed entry
+{const c=await b.newContext({viewport:{width:393,height:763}}),p=await c.newPage();p.setDefaultTimeout(9000);await p.goto(U);await p.waitForFunction(()=>!!navigator.serviceWorker.controller);await p.reload();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);await p.waitForSelector('#types [data-t=squats]:enabled');await p.evaluate(()=>{window.old=1});
+await p.click('#types [data-t=squats]');await p.fill('#v','33');ver=2;await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await p.waitForTimeout(1500);A.equal(await p.evaluate(()=>window.old),1);A.equal(await p.inputValue('#v'),'33');
+await p.click('#cancel');await p.waitForFunction(()=>!window.old);ver=3;await p.waitForSelector('#types [data-t=squats]:enabled');await p.evaluate(()=>{window.old=1;document.activeElement.blur()});await p.waitForTimeout(300);await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await p.waitForFunction(()=>!window.old);await p.waitForTimeout(600);await p.evaluate(()=>{window.still=1});await p.waitForTimeout(1200);A.equal(await p.evaluate(()=>window.still),1,'reloads once')}
 console.log('fit ok');await b.close()})().catch(x=>{console.log(x.message);process.exitCode=1}).finally(()=>{srv.close();process.exit()});

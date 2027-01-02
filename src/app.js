@@ -127,7 +127,8 @@ function prog(){const t=today(),[a,b]=range(off),n=new Date();if(flt!=='all'&&!T
    if(flt==='running'){const f=P.filter(e=>num(e.v)>=4.95&&num(e.v)<=5.5).map(e=>num(e.min)/num(e.v)*5);if(f.length)R.push(['Fastest 5 km',clock(Math.min(...f))])}}
   if(K==='lift'){const v=L.reduce((s,e)=>s+num(e.sets)*num(e.reps)*num(e.kg),0),rp=L.reduce((s,e)=>s+num(e.sets)*num(e.reps),0);R.push(['Total reps',nf(rp)]);if(v)R.push(['Weight lifted',nf(Math.round(v))+' kg'])}}
  const kl=wOn(today())&&kcs(L);if(kl)R.push(kl);
- if(R.length)h+=`<div class="stats" style="margin-top:10px">${R.map(x=>{const[v,d]=String(x[1]).split('<span class="dim">');return`<div class="st">${x[0]}<b>${esc(v)}</b>${d?`<span class="dim">${esc(d.replace('</span>',''))}</span>`:''}</div>`}).join('')}</div>`;
+ const ask=ready&&L.length&&!wDays().length?'<button type="button" class="st" id="addw">Estimated calories<b style="text-decoration:underline;text-underline-offset:4px">Add your weight</b></button>':'';
+ if(R.length||ask)h+=`<div class="stats" style="margin-top:10px">${R.map(x=>{const[v,d]=String(x[1]).split('<span class="dim">');return`<div class="st">${x[0]}<b>${esc(v)}</b>${d?`<span class="dim">${esc(d.replace('</span>',''))}</span>`:''}</div>`}).join('')+ask}</div>`;
  if(flt!=='all'&&T[flt].k==='lift'){const X={};for(const e of E.filter(e=>e.t===flt).reverse()){const k=low((e.ex||'Strength').trim()),o=X[k]??={n:e.ex||'Strength',f:0,b:0,c:0};o.b=Math.max(o.b,num(e.kg));o.f||=num(e.kg);o.c++}const r=Object.values(X).sort((x,y)=>y.c-x.c),w=x=>x?nf(x)+' kg':'No weight';if(r.length)h+=`<table><tr><th>Exercise, all time</th><th>First</th><th>Heaviest</th></tr>${r.map(o=>`<tr><td>${esc(o.n)}</td><td>${w(o.f)}</td><td>${w(o.b)}</td></tr>`).join('')}</table>`}
  $('best').innerHTML=h||`<p class="dim">${ready?'Nothing logged in this period.':''}</p>`}
 
@@ -218,6 +219,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-d]'
  else if(s.al)setC({acts:{[s.al]:{l:(C.acts[s.al]?.l||2)%3+1}}});
  else if(s.ax){setC({acts:{[s.ax]:{off:1}}});toast('Removed. Anything you logged with it stays in your history.',()=>conf({acts:{[s.ax]:{off:0}}}))}
  else switch(b.id){
+ case'addw':go('options');$('kgw').scrollIntoView({block:'center'});$('kgw').focus({preventScroll:true});break;
  case'newa':go('options');$('an').scrollIntoView({block:'center'});$('an').focus({preventScroll:true});break;
  case'quote':qi++;home();break;case'qt':setC({quotes:!C.quotes});break;
  case'wide':wide=!wide;draw();break;
